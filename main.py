@@ -25,8 +25,8 @@ player_sorus_bet = False    # Não implementado!
 player_sorus_bet_rounds = 2
 player_martingale_bet = False   # Não implementado!
 player_martingale_bet_max = 5
-player_stop_loss = {'ativo': False, 'Stop':0}    # Quantidade em moeda. ex: player_stop_loss = 300. Se o saldo for menor que 300, o jogo termina. Não implementado!
-player_take_profit = {'ativo': False, 'Stop':0}  # Quantidade em vezes o saldo. ex: player_take_profit = 3. Se o saldo for 300, então o jogo terminará se o player atingir 900. Não implementado!
+player_stop_loss = {'ativo': False, 'stop':0}    # Quantidade em moeda. ex: player_stop_loss = 300. Se o saldo for menor que 300, o jogo termina. Não implementado!
+player_take_profit = {'ativo': False, 'stop':0}  # Quantidade em vezes o saldo. ex: player_take_profit = 3. Se o saldo for 300, então o jogo terminará se o player atingir 900. Não implementado!
 
 random_bet_active = False
 random_bet_min_range = 1
