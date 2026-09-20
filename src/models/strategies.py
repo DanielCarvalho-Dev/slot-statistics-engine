@@ -3,12 +3,12 @@ from abc import abstractmethod, ABC
 
 class BettingStrategy(ABC):
     @abstractmethod
-    def calculate(self, base_bet: float, current_bet: float, last_win: float) -> float:
+    def calculate(self, base_bet: float, current_bet: float, last_payout: float) -> float:
         pass
 
 
 class FixedStrategy(BettingStrategy):
-    def calculate(self, base_bet: float, current_bet: float, last_win: float) -> float:
+    def calculate(self, base_bet: float, current_bet: float, last_payout: float) -> float:
         return base_bet
 
 
@@ -17,7 +17,7 @@ class RandomStrategy(BettingStrategy):
         self.min_factor = min_factor
         self.max_factor = max_factor
 
-    def calculate(self, base_bet: float, current_bet: float, last_win: float) -> float:
+    def calculate(self, base_bet: float, current_bet: float, last_payout: float) -> float:
         factor = round(random.uniform(self.min_factor, self.max_factor), 2)
         return base_bet * factor
 
@@ -28,8 +28,8 @@ class MartingaleStrategy(BettingStrategy):
         self.max_runs = max_runs
         self.current_run = 0
 
-    def calculate(self, base_bet: float, current_bet: float, last_win: float) -> float:
-        if last_win >= current_bet or (self.current_run >= self.max_runs):
+    def calculate(self, base_bet: float, current_bet: float, last_payout: float) -> float:
+        if last_payout >= current_bet or (self.current_run >= self.max_runs):
             self.current_run = 0
             return base_bet
         self.current_run += 1
@@ -41,9 +41,9 @@ class SorosStrategy(BettingStrategy):
         self.max_runs = max_runs
         self.current_run = 0
 
-    def calculate(self, base_bet: float, current_bet: float, last_win: float) -> float:
-        if last_win < (current_bet * 1.1) or (self.current_run >= self.max_runs):
+    def calculate(self, base_bet: float, current_bet: float, last_payout: float) -> float:
+        if last_payout < (current_bet * 1.1) or (self.current_run >= self.max_runs):
             self.current_run = 0
             return base_bet
         self.current_run += 1
-        return last_win
+        return last_payout

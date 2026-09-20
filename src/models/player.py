@@ -4,12 +4,14 @@ class Player:
             name: str,
             balance: float,
             base_bet: float,
-            stop_loss: float = 0,
-            take_profit: float = 1,
-            strategy = None):
+            stop_loss = None,
+            take_profit = None,
+            strategy = None
+    ):
         self.name = name
         self.balance = balance
         self.base_bet = base_bet
+        self.current_bet = base_bet
         self.stop_loss = stop_loss
         self.take_profit = take_profit
         self.strategy = strategy
