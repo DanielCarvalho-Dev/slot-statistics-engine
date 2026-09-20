@@ -1,0 +1,15 @@
+from abc import ABC, abstractmethod
+
+class BaseGame(ABC):
+    def __init__(
+            self,
+            game_name: str,
+            min_bet: float = 1,
+            max_bet: float = 2000):
+        self.game_name = game_name
+        self.min_bet = min_bet
+        self.max_bet = max_bet
+
+    @abstractmethod
+    def play(self, current_bet: float) -> tuple[bool, float]:
+        pass
