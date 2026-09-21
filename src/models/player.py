@@ -1,23 +1,51 @@
+from models.strategies import *
+
+
 class Player:
     def __init__(
             self,
             name: str,
             balance: float,
             base_bet: float,
-            stop_loss = None,
-            take_profit = None,
-            strategy = None
+            stop_limit = None,
+            profit_limit = None,
+            strategy: BettingStrategy = None,
     ):
         self.name = name
         self.balance = balance
         self.base_bet = base_bet
         self.current_bet = base_bet
-        self.stop_loss = stop_loss
-        self.take_profit = take_profit
-        self.strategy = strategy
+        self.stop_limit = stop_limit
+        self.profit_limit = profit_limit
+        self.strategy = strategy or FixedStrategy()
+        self.win_streak = 0
+        self.lose_streak = 0
+        self.highest_win_streak = 0
+        self.highest_lose_streak = 0
+        self.highest_win_streak_pos = [0, 0]
+        self.highest_lose_streak_pos = [0, 0]
+        self.highest_balance = balance
+        self.highest_bet = base_bet
 
-    def update_bet(self, last_win: bool) -> None:
-        if self.strategy:
-            self.strategy.update_bet(last_win)
+    def bet(self):
+        self.balance -= self.current_bet
+        if self.current_bet > self.highest_bet:
+            self.highest_bet = self.current_bet
+
+    def streak(self, won: bool, current_round: int = 0):
+        if won:
+            self.win_streak += 1
+            self.lose_streak = 0
         else:
-            self.base_bet = min(self.balance, self.base_bet)
+            self.lose_streak += 1
+            self.win_streak = 0
+
+        if self.highest_win_streak < self.win_streak:
+            self.highest_win_streak = self.win_streak
+            self.highest_win_streak_pos[0] = current_round - self.highest_win_streak + 1
+            self.highest_win_streak_pos[1] = current_round
+
+        if self.highest_lose_streak < self.lose_streak:
+            self.highest_lose_streak = self.lose_streak
+            self.highest_lose_streak_pos[0] = current_round - self.highest_lose_streak + 1
+            self.highest_lose_streak_pos[1] = current_round
