@@ -14,10 +14,21 @@ class Engine:
         round_ok = (self.rounds_amount == 0) or (current_round <= self.rounds_amount)
         return limits_ok and round_ok and has_funds
 
-    def play_round(self) -> tuple[bool, float]:
+    def play_round(self, current_round):
         self.player.bet()
-        return self.game.play(self.player.current_bet)
+        won, payout = self.game.play(self.player.current_bet)
+
+        self.player.receive_payout(payout)
+        self.player.update_streak_metrics(won, current_round)
+        self.player.update_balance_metrics()
+
+        self.player.current_bet = self.player.strategy.calculate(
+            self.player.base_bet,
+            self.player.current_bet,
+            payout
+        )
 
     def run(self, current_round: int = 1):
         while self.can_continue(current_round):
-            result = self.play_round()
+            self.play_round(current_round)
+            current_round += 1
