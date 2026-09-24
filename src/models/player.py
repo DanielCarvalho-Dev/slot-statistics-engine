@@ -7,9 +7,9 @@ class Player:
             name: str,
             balance: float,
             base_bet: float,
-            stop_limit = None,
-            profit_limit = None,
-            strategy: BettingStrategy = None,
+            stop_limit = 0,
+            profit_limit = float('inf'),
+            strategy: BettingStrategy = FixedStrategy()
     ):
         self.name = name
         self.balance = balance
