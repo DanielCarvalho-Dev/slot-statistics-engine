@@ -15,6 +15,7 @@ class DiceGame(BaseGame):
             self.dice_sides = dice_sides
             self.random_targets = False
             self.max_random_targets = 1
+            self.roll: int = None
 
             if player_targets is None:
                 self.player_targets = []
@@ -22,17 +23,24 @@ class DiceGame(BaseGame):
                 self.player_targets = player_targets
 
         def play(self, current_bet: float) -> tuple[bool, float]:
-            roll = random.randint(1, self.dice_sides)
+            self.generate_outcome()
 
             if self.random_targets or not self.player_targets:
                 self.player_targets.clear()
                 self.random_targets = True
                 self.player_targets = random.sample(range(1, self.dice_sides + 1), self.max_random_targets)
 
-            if roll in self.player_targets:
+            payout = self.get_player_payout(current_bet)
+            return payout > 0, payout
+
+        def generate_outcome(self) -> None:
+            self.roll = random.randint(1, self.dice_sides)
+
+        def get_player_payout(self, current_bet: float) -> float:
+            if self.roll in self.player_targets:
                 player_payout = current_bet / len(self.player_targets) * self.payout_ratio
-                return True, player_payout
-            return False, 0
+                return player_payout
+            return 0
 
         def toggle_random_targets(self, max_random_targets: int = 1):
             if max_random_targets >= self.dice_sides:
