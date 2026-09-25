@@ -26,6 +26,7 @@ class DiceGame(BaseGame):
 
             if self.random_targets or not self.player_targets:
                 self.player_targets.clear()
+                self.random_targets = True
                 self.player_targets = random.sample(range(1, self.dice_sides + 1), self.max_random_targets)
 
             if roll in self.player_targets:
