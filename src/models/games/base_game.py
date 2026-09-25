@@ -13,3 +13,11 @@ class BaseGame(ABC):
     @abstractmethod
     def play(self, current_bet: float) -> tuple[bool, float]:
         pass
+
+    @abstractmethod
+    def generate_outcome(self):
+        pass
+
+    @abstractmethod
+    def get_player_payout(self, current_bet: float):
+        pass
