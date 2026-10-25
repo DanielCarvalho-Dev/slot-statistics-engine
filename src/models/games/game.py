@@ -1,11 +1,13 @@
 from abc import ABC, abstractmethod
 
-class BaseGame(ABC):
+class Game(ABC):
     def __init__(
             self,
+            player,
             game_name: str,
             min_bet: float = 1,
             max_bet: float = 2000):
+        self.player = player
         self.game_name = game_name
         self.min_bet = min_bet
         self.max_bet = max_bet
@@ -16,6 +18,10 @@ class BaseGame(ABC):
 
     @abstractmethod
     def generate_outcome(self):
+        pass
+
+    @abstractmethod
+    def get_outcome(self):
         pass
 
     @abstractmethod
