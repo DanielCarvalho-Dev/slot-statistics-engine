@@ -14,7 +14,11 @@ class GameMetrics(ABC):
         self.player_total_wagered: float = 0
         self.player_total_payout: float = 0
 
-    def update_base_metrics(self, player_bet: float, player_payout: float, sub_rounds: int = 1):
+    def update_metrics(self, player_bet: float, player_payout: float, sub_rounds: int = 1):
+        self._update_base_metrics(player_bet, player_payout, sub_rounds)
+        self._update_custom_metrics()
+
+    def _update_base_metrics(self, player_bet: float, player_payout: float, sub_rounds: int = 1):
         self.total_rounds += 1
         self.total_sub_rounds += sub_rounds
         self.player_last_bet = player_bet
@@ -65,3 +69,7 @@ class GameMetrics(ABC):
         if self.player_total_wagered == 0:
             return 0.0
         return (self.player_total_payout / self.player_total_wagered) * 100
+
+    @abstractmethod
+    def _update_custom_metrics(self):
+        pass
