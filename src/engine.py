@@ -27,7 +27,7 @@ class Engine:
         self.player.metrics.update_metrics(won, current_round, payout, played_bet)
 
         if round_report:
-            self.game.console.round_report(current_round, payout, self.game)
+            self.game.console.round_report(current_round, payout)
             sleep(self.standard_sleep_timer)
 
         self.player.current_bet = self.player.strategy.calculate(

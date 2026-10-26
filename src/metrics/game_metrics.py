@@ -2,7 +2,8 @@ from abc import ABC, abstractmethod
 
 class GameMetrics(ABC):
 
-    def __init__(self):
+    def __init__(self, game):
+        self.game = game
         self.total_rounds: int = 0
         self.total_sub_rounds: int = 0
         self.player_wins: int = 0

@@ -31,5 +31,5 @@ class ConsoleView(ABC):
               f'================================================================================')
 
     @abstractmethod
-    def round_report(self, current_round, payout, game: 'Game') -> None:
+    def round_report(self, current_round, payout) -> None:
         pass
