@@ -7,14 +7,11 @@ if TYPE_CHECKING:
 class DiceMetrics(GameMetrics):
     def __init__(self, game: 'DiceGame') -> None:
         super().__init__(game)
+        self.hit_payout_ratio = 0.0
 
         if len(self.game.player_targets) > 0:
             self.hit_payout_ratio = self.game.payout_ratio / len(self.game.player_targets)
-        else:
-            self.hit_payout_ratio = 0.0
 
     def _update_custom_metrics(self):
         if len(self.game.player_targets) > 0:
             self.hit_payout_ratio = self.game.payout_ratio / len(self.game.player_targets)
-        else:
-            self.hit_payout_ratio = 0.0

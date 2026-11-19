@@ -24,6 +24,7 @@ class ConsoleView(ABC):
               f'Games won: {self.game.player.metrics.games_won}\n'
               f'Games lose: {self.game.player.metrics.games_lose}\n'
               f'Average payout per round: {average_payout:.2f}\n'
+              f'Practical RTP: {self.game.metrics.current_rtp:.2f}%\n'
               f'Total payout: {self.game.player.metrics.total_payout:.2f}\n'
               f'Total wagered: {self.game.player.metrics.total_wagered:.2f}\n'
               f'Total earned: {self.game.player.metrics.total_earned:.2f}\n'

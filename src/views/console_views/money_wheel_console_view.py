@@ -14,4 +14,5 @@ class MoneyWheelConsoleView(ConsoleView):
               f' Bet = {self.game.player.current_bet:.2f} |'
               f' Payout ratio = {self.game.metrics.hit_payout_ratio} |'
               f' Payout = {payout:.2f} |'
-              f' Balance = {self.game.player.balance:.2f}')
+              f' Balance = {self.game.player.balance:.2f} |'
+              f' Current RTP = {self.game.metrics.current_rtp:.2f}% |')
